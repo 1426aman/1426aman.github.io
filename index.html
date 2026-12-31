@@ -1,409 +1,152 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aman Bhardwaj — Computer Science Engineer & UI/UX Designer</title>
-  <meta name="description" content="Portfolio of Aman Bhardwaj — B.Tech CSE student, Python & UI/UX developer, cybersecurity enthusiast." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aman Bhardwaj | Full-Stack Developer Portfolio</title>
+  <meta name="description" content="Aman Bhardwaj, final-year B.Tech Computer Science student and full-stack developer. Explore React, Next.js, Node.js, REST API and AI projects.">
+  <meta name="theme-color" content="#151719">
+  <meta property="og:title" content="Aman Bhardwaj | Full-Stack Developer">
+  <meta property="og:description" content="Selected frontend, backend, full-stack and AI projects.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://1426aman.github.io/">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- ============ NAVBAR ============ -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#home" class="logo">
-        <span class="logo-mark">AB</span>
-        <span class="logo-text">aman<span class="dot">.</span>dev</span>
-      </a>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#education" class="nav-link">Education</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <div class="nav-actions-mobile">
-          <a class="icon-btn" href="https://github.com/1426aman" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-          </a>
-          <a class="icon-btn" href="https://www.linkedin.com/in/aman-bhardwaj-08a6172a4" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.2V9h3.4v1.6h.1c.5-.9 1.7-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.5V9h3.6v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-.9-.8-1.7-1.8-1.7z"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="aman_resume%202.pdf" target="_blank" rel="noopener">Resume</a>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Aman Bhardwaj, home"><span class="brand-mark">AB</span><span>aman<span class="brand-dot">.</span>dev</span></a>
+      <nav id="navigation" class="nav" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#projects">Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
       </nav>
-
-      <div class="nav-actions">
-        <a class="icon-btn" href="https://github.com/1426aman" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-        </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/aman-bhardwaj-08a6172a4" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.2V9h3.4v1.6h.1c.5-.9 1.7-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.5V9h3.6v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-.9-.8-1.7-1.8-1.7z"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="aman_resume%202.pdf" target="_blank" rel="noopener">Resume</a>
-        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M4.2 4.2l2.1 2.1m11.4 11.4l2.1 2.1M2 12h3m14 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-        </button>
-        <button class="hamburger" id="hamburger" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
+      <div class="header-actions">
+        <a class="resume-link" href="aman_resume%202.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+        <button class="theme-button" type="button" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☼</span></button>
+        <button class="menu-button" type="button" id="menuToggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
-
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div class="hero-text reveal">
-        <span class="status-pill"><span class="pulse"></span> Open to opportunities</span>
-        <h1 class="hero-title">
-          Hi, I'm <span class="gradient-text">Aman Bhardwaj</span>
-        </h1>
-        <p class="hero-role">
-          <span id="typed"></span><span class="caret">|</span>
-        </p>
-        <p class="hero-location">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
-          Bareilly, Uttar Pradesh, India
-        </p>
-        <p class="hero-desc">
-          B.Tech Computer Science student crafting responsive interfaces with Python &amp; Tailwind CSS,
-          and exploring the fundamentals of cybersecurity — one real-world project at a time.
-        </p>
-        <div class="badges">
-          <span class="badge">Python</span>
-          <span class="badge">JavaScript</span>
-          <span class="badge">Tailwind CSS</span>
-          <span class="badge">UI/UX</span>
-          <span class="badge">Cybersecurity</span>
+  <main id="main">
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="availability-dot"></span> Available for internships & graduate opportunities</p>
+          <h1>Hi, I'm Aman.<br><span>Full-stack developer.</span></h1>
+          <p class="hero-description">I build responsive web interfaces, practical APIs, and AI-enabled tools. I'm a final-year Computer Science student at Invertis University, turning ideas into usable software.</p>
+          <div class="hero-actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a class="button secondary" href="#contact">Get in touch</a></div>
+          <div class="hero-socials"><a href="https://github.com/1426aman" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/aman-bhardwaj-08a6172a4/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://leetcode.com/u/oitlrlvZYW/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a></div>
         </div>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View My Work</a>
-          <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <div class="hero-side">
+          <figure class="portrait"><img src="project1.jpg" alt="Portrait of Aman Bhardwaj" width="700" height="700"><figcaption><span>Aman Bhardwaj</span><span>Developer / CSE '27</span></figcaption></figure>
+          <div class="hero-detail"><span>Based in</span><strong>Bareilly, India</strong></div><div class="hero-detail"><span>Focus</span><strong>Full-stack & applied AI</strong></div>
         </div>
       </div>
-
-      <div class="hero-visual reveal">
-        <div class="photo-frame">
-          <img src="project1.jpg" alt="Aman Bhardwaj" class="profile-photo" />
-          <div class="photo-glow"></div>
-        </div>
-        <div class="code-card">
-          <div class="code-card-bar">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="code-file">aman.config.ts</span>
-          </div>
-          <pre class="code-body"><code><span class="c-key">const</span> <span class="c-var">aman</span> = {
-  <span class="c-prop">name</span>: <span class="c-str">"Aman Bhardwaj"</span>,
-  <span class="c-prop">role</span>: <span class="c-str">"CS Engineer"</span>,
-  <span class="c-prop">location</span>: <span class="c-str">"Bareilly, IN"</span>,
-  <span class="c-prop">focus</span>: [<span class="c-str">"Python"</span>, <span class="c-str">"UI/UX"</span>],
-  <span class="c-prop">learning</span>: <span class="c-str">"Cybersec"</span>,
-  <span class="c-prop">available</span>: <span class="c-bool">true</span>,
-};</code></pre>
+    </section>
+    <section id="about" class="section about">
+      <div class="container section-grid">
+        <div><p class="section-number">01 / About</p><h2>Build things<br>that are useful.</h2></div>
+        <div class="about-copy"><p>I enjoy the complete journey from a clear interface to the backend logic behind it. My recent projects span wedding vendor discovery, a location-based ambulance booking prototype, secure REST APIs, budgeting and AI-powered utilities.</p><p>I'm focused on readable code, responsive design, reliable data handling and continuous learning. I practice data structures and algorithms in Python and enjoy working with small teams to solve practical problems.</p><a class="text-link" href="#skills">View technical skills <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section id="projects" class="section work">
+      <div class="container">
+        <div class="section-heading"><div><p class="section-number">02 / Selected work</p><h2>Projects & experiments.</h2></div><p>Real project work, including prototypes, team contributions and tools. Public code is linked where available.</p></div>
+        <div class="filter-bar" id="filters" hidden aria-label="Filter projects"><div class="filter-buttons" role="group" aria-label="Project category"><button type="button" class="filter-button active" data-filter="All" aria-pressed="true">All</button><button type="button" class="filter-button " data-filter="Full-stack" aria-pressed="false">Full-stack</button><button type="button" class="filter-button " data-filter="Frontend" aria-pressed="false">Frontend</button><button type="button" class="filter-button " data-filter="Backend" aria-pressed="false">Backend</button><button type="button" class="filter-button " data-filter="AI" aria-pressed="false">AI</button><button type="button" class="filter-button " data-filter="Utilities" aria-pressed="false">Utilities</button></div><p class="filter-count" id="projectCount" role="status">11 projects</p></div>
+        <div class="projects-grid" id="projectGrid"><article class="project-card featured" data-category="Frontend">
+  <div class="project-index"><span>01 / Frontend</span><span class="project-monogram" aria-hidden="true">VH</span></div>
+  <div class="project-content"><p class="project-status">Team frontend · Public source</p><h3>Vivah Hub</h3><p class="project-description">Responsive wedding vendor discovery experience, built as a three-person team project. I owned the frontend: service browsing, vendor cards, profiles, and mobile layouts.</p><ul class="stack-list" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul></div>
+  <a class="project-link" href="https://github.com/1426aman/wedding-booking-platform" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card featured" data-category="Full-stack">
+  <div class="project-index"><span>02 / Full-stack</span><span class="project-monogram" aria-hidden="true">MR</span></div>
+  <div class="project-content"><p class="project-status">Prototype · Public source</p><h3>MediRide</h3><p class="project-description">Ambulance booking prototype with rider, driver and admin workflows, map-based tracking, location-aware dispatch, and mock hospital integration.</p><ul class="stack-list" aria-label="Technologies"><li>Next.js</li><li>Prisma</li><li>SQLite</li><li>Leaflet</li></ul></div>
+  <a class="project-link" href="https://github.com/1426aman/Ambulance-booking-system" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card featured" data-category="Backend">
+  <div class="project-index"><span>03 / Backend</span><span class="project-monogram" aria-hidden="true">API</span></div>
+  <div class="project-content"><p class="project-status">Public source</p><h3>Auth &amp; To-Do API</h3><p class="project-description">REST API with registration, login, JWT authentication and user-specific task CRUD. Password hashing and MongoDB persistence keep the backend organized.</p><ul class="stack-list" aria-label="Technologies"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul></div>
+  <a class="project-link" href="https://github.com/1426aman/Auth-To-Do-App" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card featured" data-category="Full-stack">
+  <div class="project-index"><span>04 / Full-stack</span><span class="project-monogram" aria-hidden="true">NW</span></div>
+  <div class="project-content"><p class="project-status">Development preview · Private source</p><h3>Nestwise</h3><p class="project-description">Bilingual household budget and savings planner designed for Indian families. Includes transaction tracking, reports, and a device-first demo workflow.</p><ul class="stack-list" aria-label="Technologies"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li></ul></div>
+  <a class="project-link" href="#contact" data-project="Nestwise">Ask about this project <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card " data-category="AI">
+  <div class="project-index"><span>05 / AI</span><span class="project-monogram" aria-hidden="true">NY</span></div>
+  <div class="project-content"><p class="project-status">Local prototype</p><h3>NIYA Voice Assistant</h3><p class="project-description">Voice-controlled web assistant with speech recognition, spoken replies, command routing, and a local fallback.</p><ul class="stack-list" aria-label="Technologies"><li>React</li><li>Vite</li><li>Node.js</li><li>Web Speech API</li></ul></div>
+  <a class="project-link" href="#contact" data-project="NIYA Voice Assistant">Ask about this project <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card " data-category="AI">
+  <div class="project-index"><span>06 / AI</span><span class="project-monogram" aria-hidden="true">IQ</span></div>
+  <div class="project-content"><p class="project-status">Public source</p><h3>AI Interview Quiz Generator</h3><p class="project-description">Gemini-powered interview practice app generates job-specific quizzes with structured JSON parsing, automatic scoring and PDF report export.</p><ul class="stack-list" aria-label="Technologies"><li>Python</li><li>Streamlit</li><li>Gemini API</li></ul></div>
+  <a class="project-link" href="https://github.com/1426aman/Ai-powered-interview-simulation-" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card " data-category="AI">
+  <div class="project-index"><span>07 / AI</span><span class="project-monogram" aria-hidden="true">TR</span></div>
+  <div class="project-content"><p class="project-status">Public source</p><h3>AI Translator</h3><p class="project-description">English-to-Hindi translation web application using a transformer model through a Python Flask interface.</p><ul class="stack-list" aria-label="Technologies"><li>Python</li><li>Flask</li><li>NLP</li></ul></div>
+  <a class="project-link" href="https://github.com/1426aman/Aitranslater-webapp" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card " data-category="Frontend">
+  <div class="project-index"><span>08 / Frontend</span><span class="project-monogram" aria-hidden="true">OH</span></div>
+  <div class="project-content"><p class="project-status">Public source</p><h3>Ocean Hazard Reporting</h3><p class="project-description">Web prototype that lets users report and view ocean and environmental hazards through a straightforward interface.</p><ul class="stack-list" aria-label="Technologies"><li>Web technologies</li><li>UI Design</li></ul></div>
+  <a class="project-link" href="https://github.com/1426aman/Ocean-Hazard-Reporting-tool" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card " data-category="Utilities">
+  <div class="project-index"><span>09 / Utilities</span><span class="project-monogram" aria-hidden="true">IC</span></div>
+  <div class="project-content"><p class="project-status">Public source</p><h3>Image Compressor</h3><p class="project-description">Browser-based image compression utility with client-side image handling and a simple workflow.</p><ul class="stack-list" aria-label="Technologies"><li>JavaScript</li><li>Web APIs</li></ul></div>
+  <a class="project-link" href="https://github.com/1426aman/Image-compressor" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card " data-category="AI">
+  <div class="project-index"><span>10 / AI</span><span class="project-monogram" aria-hidden="true">FR</span></div>
+  <div class="project-content"><p class="project-status">Academic project</p><h3>Face Recognition Attendance</h3><p class="project-description">Academic project exploring face-based attendance using computer vision, a web interface and database-backed records.</p><ul class="stack-list" aria-label="Technologies"><li>Python</li><li>Flask</li><li>OpenCV</li><li>FaceNet</li><li>PostgreSQL</li></ul></div>
+  <a class="project-link" href="#contact" data-project="Face Recognition Attendance">Ask about this project <span aria-hidden="true">↗</span></a>
+</article>
+<article class="project-card " data-category="Frontend">
+  <div class="project-index"><span>11 / Frontend</span><span class="project-monogram" aria-hidden="true">UI</span></div>
+  <div class="project-content"><p class="project-status">Practice project · Public source</p><h3>Storefront UI</h3><p class="project-description">Early frontend practice project recreating familiar e-commerce storefront layouts with HTML and CSS.</p><ul class="stack-list" aria-label="Technologies"><li>HTML</li><li>CSS</li></ul></div>
+  <a class="project-link" href="https://github.com/1426aman/my-website-" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+</article></div>
+        <a class="text-link all-repos" href="https://github.com/1426aman?tab=repositories" target="_blank" rel="noopener noreferrer">Explore all public repositories ↗</a>
+      </div>
+    </section>
+    <section id="skills" class="section skills">
+      <div class="container">
+        <div class="section-heading"><div><p class="section-number">03 / Toolkit</p><h2>Technologies I work with.</h2></div><p>Tools used across my projects, and areas I continue to strengthen.</p></div>
+        <div class="skills-grid">
+          <div class="skill-group"><h3>Frontend</h3><ul class="stack-list"><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li></ul></div>
+          <div class="skill-group"><h3>Backend</h3><ul class="stack-list"><li>Node.js</li><li>Express</li><li>Python</li><li>Flask</li><li>REST APIs</li><li>JWT Authentication</li></ul></div>
+          <div class="skill-group"><h3>Data & AI</h3><ul class="stack-list"><li>MongoDB</li><li>MySQL</li><li>SQLite</li><li>Prisma</li><li>Google Gemini API</li><li>Streamlit</li></ul></div>
+          <div class="skill-group"><h3>Developer tools</h3><ul class="stack-list"><li>Git</li><li>GitHub</li><li>Postman</li><li>VS Code</li><li>Figma</li><li>Responsive Design</li></ul></div>
         </div>
       </div>
-    </div>
-    <a href="#about" class="scroll-hint" aria-label="Scroll down">
-      <span></span>
-    </a>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">01 — About</span>
-        <h2 class="section-title">Turning Ideas into Interfaces</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            I'm a highly motivated <strong>B.Tech Computer Science</strong> student with a strong foundation
-            in Python, UI/UX design, and cybersecurity fundamentals. Through self-learning and hackathon
-            participation, I've built practical, responsive tools that solve real problems.
-          </p>
-          <p>
-            I'm passionate about learning new technologies and applying problem-solving skills to real-world
-            software projects — equally comfortable working independently or in team-based environments.
-          </p>
-          <div class="about-tags">
-            <span class="tag">Self-learner</span>
-            <span class="tag">Hackathon participant</span>
-            <span class="tag">Team player</span>
-            <span class="tag">Problem solver</span>
-          </div>
-        </div>
-        <div class="stats-grid reveal">
-          <div class="stat-card">
-            <span class="stat-num">3+</span>
-            <span class="stat-label">Projects Built</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">4</span>
-            <span class="stat-label">Certifications</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">SIH</span>
-            <span class="stat-label">Hackathon</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">2027</span>
-            <span class="stat-label">Grad Year</span>
-          </div>
+    </section>
+    <section id="education" class="section education">
+      <div class="container section-grid"><div><p class="section-number">04 / Background</p><h2>Education & credentials.</h2></div>
+        <div><div class="education-entry"><p class="meta">2023–2027 · Expected</p><h3>B.Tech in Computer Science & Engineering</h3><p>Invertis University, Bareilly, India</p><p class="muted">Academic work in programming, software engineering, data handling and web application development.</p></div>
+          <h3 class="cert-title">Certifications & participation</h3><ul class="cert-list"><li><span>Cyber Security Virtual Experience Program</span><span>Deloitte</span></li><li><span>Python for Data Science</span><span>IBM</span></li><li><span>Smart India Hackathon</span><span>Participation</span></li><li><span>Malware Analysis</span><span>Physics Wallah</span></li></ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section class="section" id="skills">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">02 — Skills</span>
-        <h2 class="section-title">Technical Proficiency</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-card reveal">
-          <h3>Languages</h3>
-          <div class="chips">
-            <span class="chip">Python</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">HTML</span>
-            <span class="chip">CSS</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Frontend</h3>
-          <div class="chips">
-            <span class="chip">Tailwind CSS</span>
-            <span class="chip">Responsive UI</span>
-            <span class="chip">UI/UX Principles</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Core Skills</h3>
-          <div class="chips">
-            <span class="chip">Problem Solving</span>
-            <span class="chip">Data Handling</span>
-            <span class="chip">Interface Design</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Fundamentals</h3>
-          <div class="chips">
-            <span class="chip">Cybersecurity</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Tools</h3>
-          <div class="chips">
-            <span class="chip">Git</span>
-            <span class="chip">GitHub</span>
-            <span class="chip">VS Code</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">03 — Projects</span>
-        <h2 class="section-title">Featured Engineering</h2>
-      </div>
-      <div class="projects-grid">
-
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="project-icon">🌊</span>
-            <a class="project-link" href="https://github.com/1426aman/Ocean-Hazard-Reporting-tool" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            </a>
-          </div>
-          <h3 class="project-title">Ocean Hazard Reporting Tool</h3>
-          <p class="project-desc">A web-based system to report and visualize ocean and environmental hazards, with a user-friendly interface for submitting and viewing reports.</p>
-          <div class="project-tags">
-            <span class="tag">Web Technologies</span>
-            <span class="tag">UI Design</span>
-          </div>
-          <a class="project-cta" href="https://github.com/1426aman/Ocean-Hazard-Reporting-tool" target="_blank" rel="noopener">View Details →</a>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="project-icon">🗜️</span>
-            <a class="project-link" href="https://github.com/1426aman/Image-compressor" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            </a>
-          </div>
-          <h3 class="project-title">Image Compressor Tool</h3>
-          <p class="project-desc">A browser-based utility that reduces image file size with client-side processing for fast, secure, and private image handling.</p>
-          <div class="project-tags">
-            <span class="tag">JavaScript</span>
-            <span class="tag">Web APIs</span>
-          </div>
-          <a class="project-cta" href="https://github.com/1426aman/Image-compressor" target="_blank" rel="noopener">View Details →</a>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top">
-            <span class="project-icon">🤖</span>
-            <a class="project-link" href="https://github.com/1426aman/Ai-powered-interview-simulation" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            </a>
-          </div>
-          <h3 class="project-title">AI Powered Interview Simulation</h3>
-          <p class="project-desc">An AI-based interview practice system that simulates technical and HR questions to boost preparation and confidence.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">AI APIs</span>
-          </div>
-          <a class="project-cta" href="https://github.com/1426aman/Ai-powered-interview-simulation" target="_blank" rel="noopener">View Details →</a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ EDUCATION ============ -->
-  <section class="section" id="education">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">04 — Education</span>
-        <h2 class="section-title">Academic Foundation</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">2023 — 2027</span>
-            <h3>B.Tech, Computer Science Engineering</h3>
-            <p class="timeline-place">Invertis University, Bareilly, India</p>
-            <ul class="timeline-list">
-              <li>Built Python programming skills for data handling and problem solving.</li>
-              <li>Designed responsive user interfaces using Tailwind CSS and CSS.</li>
-              <li>Gained practical cybersecurity exposure through simulations and exercises.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CERTIFICATIONS ============ -->
-  <section class="section" id="certifications">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">05 — Certifications</span>
-        <h2 class="section-title">Professional Qualifications</h2>
-      </div>
-      <div class="certs-grid">
-        <div class="cert-card reveal">
-          <span class="cert-icon">🛡️</span>
-          <div>
-            <h3>Cyber Security Virtual Experience</h3>
-            <p>Deloitte</p>
-          </div>
-        </div>
-        <div class="cert-card reveal">
-          <span class="cert-icon">🐍</span>
-          <div>
-            <h3>Python for Data Science</h3>
-            <p>IBM</p>
-          </div>
-        </div>
-        <div class="cert-card reveal">
-          <span class="cert-icon">🏆</span>
-          <div>
-            <h3>Smart India Hackathon (SIH)</h3>
-            <p>Participation Certificate</p>
-          </div>
-        </div>
-        <div class="cert-card reveal">
-          <span class="cert-icon">🔍</span>
-          <div>
-            <h3>Malware Analysis</h3>
-            <p>PW (Physics Wallah)</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">06 — Contact</span>
-        <h2 class="section-title">Get In Touch</h2>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <p class="contact-lead">
-            Have a project, opportunity, or just want to say hi? My inbox is always open.
-          </p>
-          <div class="contact-row">
-            <span class="contact-label">Email</span>
-            <button class="copy-email" id="copyEmail" data-email="1426aman@gmail.com">
-              <span id="emailText">1426aman@gmail.com</span>
-              <span class="copy-hint" id="copyHint">Click to copy</span>
-            </button>
-          </div>
-          <div class="contact-row">
-            <span class="contact-label">Phone</span>
-            <a href="tel:+918112545387">+91 8112545387</a>
-          </div>
-          <div class="contact-row">
-            <span class="contact-label">Location</span>
-            <span>Bareilly, Uttar Pradesh, India</span>
-          </div>
-          <div class="contact-socials">
-            <a class="icon-btn" href="https://github.com/1426aman" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            </a>
-            <a class="icon-btn" href="https://www.linkedin.com/in/aman-bhardwaj-08a6172a4" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.2V9h3.4v1.6h.1c.5-.9 1.7-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.5V9h3.6v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-.9-.8-1.7-1.8-1.7z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <form class="contact-form reveal" id="contactForm">
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required />
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="Tell me about your idea..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary full">Send Message</button>
-          <p class="form-note">Opens your email app — no server required.</p>
+    </section>
+    <section id="contact" class="section contact">
+      <div class="container contact-grid">
+        <div><p class="section-number">05 / Contact</p><h2>Let's talk.</h2><p class="contact-intro">Interested in working together, discussing a project, or sharing an opportunity? Send me a note.</p><a class="email-link" href="mailto:1426aman@gmail.com">1426aman@gmail.com</a><button class="copy-button" type="button" id="copyEmail">Copy email</button><span class="copy-status" id="copyStatus" role="status"></span><div class="contact-links"><a href="https://github.com/1426aman" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/aman-bhardwaj-08a6172a4/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
+        <form id="contactForm" class="contact-form" action="https://formsubmit.co/1426aman@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New portfolio inquiry | aman.dev">
+          <input type="hidden" name="_template" value="table">
+          <div class="honeypot" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" name="_honey" tabindex="-1" autocomplete="off"></div>
+          <div class="form-row"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Name"></div>
+          <div class="form-row"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></div>
+          <div class="form-row"><label for="message">Your message</label><textarea id="message" name="message" rows="5" required minlength="5" maxlength="3000" placeholder="Tell me about your project or opportunity."></textarea></div>
+          <p class="form-note">Your message is sent via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a>. Please don't include passwords or sensitive information. If delivery is unavailable, email me directly.</p>
+          <button type="submit" class="button primary send-button" id="sendButton">Send message <span aria-hidden="true">↗</span></button>
+          <p id="formStatus" class="form-status" role="status"></p>
         </form>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> Aman Bhardwaj</span>
-      <span class="footer-sub">Built with HTML, CSS &amp; JavaScript</span>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>© <span id="year">2026</span> Aman Bhardwaj</p><a href="#home">Back to top ↑</a><p>Built with HTML, CSS & JavaScript.</p></div></footer>
 </body>
 </html>

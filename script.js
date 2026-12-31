@@ -1,127 +1,96 @@
-// ============ THEME TOGGLE ============
-const themeToggle = document.getElementById("themeToggle");
-const root = document.documentElement;
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme) {
-  root.setAttribute("data-theme", savedTheme);
-} else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-  root.setAttribute("data-theme", "light");
-}
-themeToggle.addEventListener("click", () => {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
-});
+/* Enhancement only: the static page and contact form also work without JavaScript. */
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const themeButton = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    const light = theme === "light";
+    themeButton.setAttribute("aria-pressed", String(light));
+    themeButton.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    themeIcon.textContent = light ? "☾" : "☼";
+  }
+  let savedTheme;
+  try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (_) {}
+  setTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme :
+    (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  themeButton.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try { localStorage.setItem("portfolio-theme", next); } catch (_) {}
+  });
 
-// ============ NAVBAR SCROLL STATE ============
-const navbar = document.getElementById("navbar");
-window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 20);
-});
+  const menuButton = document.getElementById("menuToggle");
+  const nav = document.getElementById("navigation");
+  function menu(open) {
+    nav.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  }
+  menuButton.addEventListener("click", () => menu(menuButton.getAttribute("aria-expanded") !== "true"));
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => menu(false)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+      menu(false); menuButton.focus();
+    }
+  });
 
-// ============ MOBILE MENU ============
-const hamburger = document.getElementById("hamburger");
-const navLinks = document.getElementById("navLinks");
-hamburger.addEventListener("click", () => {
-  hamburger.classList.toggle("open");
-  navLinks.classList.toggle("open");
-});
-navLinks.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    hamburger.classList.remove("open");
-    navLinks.classList.remove("open");
-  })
-);
-
-// ============ ACTIVE NAV HIGHLIGHT ============
-const sections = document.querySelectorAll("section[id]");
-const navAnchors = document.querySelectorAll(".nav-link");
-const navObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navAnchors.forEach((a) =>
-          a.classList.toggle("active", a.getAttribute("href") === "#" + id)
-        );
-      }
+  // The project card content remains in HTML for search engines and no-JS visitors.
+  const filters = document.getElementById("filters");
+  const cards = Array.from(document.querySelectorAll(".project-card"));
+  const count = document.getElementById("projectCount");
+  const filterButtons = Array.from(document.querySelectorAll(".filter-button"));
+  filters.hidden = false;
+  function filterProjects(category) {
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const show = category === "All" || card.dataset.category === category;
+      card.hidden = !show;
+      if (show) visibleCount++;
     });
-  },
-  { rootMargin: "-45% 0px -50% 0px" }
-);
-sections.forEach((s) => navObserver.observe(s));
-
-// ============ SCROLL REVEAL ============
-const revealEls = document.querySelectorAll(".reveal");
-const revealObserver = new IntersectionObserver(
-  (entries, obs) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add("visible"), (i % 3) * 80);
-        obs.unobserve(entry.target);
-      }
+    filterButtons.forEach(button => {
+      const active = button.dataset.filter === category;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
-  },
-  { threshold: 0.15 }
-);
-revealEls.forEach((el) => revealObserver.observe(el));
+    count.textContent = visibleCount + (visibleCount === 1 ? " project" : " projects");
+  }
+  filterButtons.forEach(button => button.addEventListener("click", () => filterProjects(button.dataset.filter)));
+  filterProjects("All");
 
-// ============ TYPING ROLE ============
-const roles = [
-  "Computer Science Engineer",
-  "UI/UX Designer",
-  "Python Developer",
-  "Cybersecurity Enthusiast",
-];
-const typedEl = document.getElementById("typed");
-let rIdx = 0, cIdx = 0, deleting = false;
-function typeLoop() {
-  const current = roles[rIdx];
-  if (!deleting) {
-    cIdx++;
-    if (cIdx > current.length) {
-      deleting = true;
-      setTimeout(typeLoop, 1400);
+  const emailButton = document.getElementById("copyEmail");
+  const copyStatus = document.getElementById("copyStatus");
+  emailButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("1426aman@gmail.com");
+      copyStatus.textContent = "Email copied.";
+    } catch (_) {
+      copyStatus.textContent = "Copy the email address above.";
+    }
+  });
+
+  // Ask about a private/local project without exposing its source.
+  const message = document.getElementById("message");
+  document.querySelectorAll("[data-project]").forEach(link => link.addEventListener("click", () => {
+    if (!message.value.trim()) message.value = "Hi Aman, I'd like to learn more about " + link.dataset.project + ".";
+  }));
+
+  // Use the native HTTPS POST to FormSubmit. It handles delivery and spam verification.
+  // The service requires recipient activation before it can forward messages.
+  // Unlike the old mailto handler, we do not prevent a genuine form submission.
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("formStatus");
+  const sendButton = document.getElementById("sendButton");
+  form.addEventListener("submit", event => {
+    if (!document.getElementById("message").value.trim() || !document.getElementById("name").value.trim()) {
+      event.preventDefault();
+      status.textContent = "Please enter your name and message.";
       return;
     }
-  } else {
-    cIdx--;
-    if (cIdx === 0) {
-      deleting = false;
-      rIdx = (rIdx + 1) % roles.length;
-    }
-  }
-  typedEl.textContent = current.substring(0, cIdx);
-  setTimeout(typeLoop, deleting ? 45 : 90);
-}
-typeLoop();
-
-// ============ COPY EMAIL ============
-const copyEmail = document.getElementById("copyEmail");
-const copyHint = document.getElementById("copyHint");
-copyEmail.addEventListener("click", () => {
-  const email = copyEmail.dataset.email;
-  navigator.clipboard.writeText(email).then(() => {
-    copyHint.textContent = "Copied!";
-    copyEmail.classList.add("copied");
-    setTimeout(() => {
-      copyHint.textContent = "Click to copy";
-      copyEmail.classList.remove("copied");
-    }, 1800);
+    sendButton.disabled = true;
+    status.textContent = "Opening secure submission…";
   });
-});
-
-// ============ CONTACT FORM -> MAILTO ============
-const form = document.getElementById("contactForm");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = encodeURIComponent(form.name.value.trim());
-  const email = encodeURIComponent(form.email.value.trim());
-  const message = encodeURIComponent(form.message.value.trim());
-  const subject = `Portfolio message from ${name}`;
-  const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
-  window.location.href = `mailto:1426aman@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-});
-
-// ============ FOOTER YEAR ============
-document.getElementById("year").textContent = new Date().getFullYear();
+  window.addEventListener("pageshow", () => { sendButton.disabled = false; status.textContent = ""; });
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
