@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://1426aman.github.io/">
   <link rel="stylesheet" href="styles.css?v=8fd7760">
-  <script src="script.js?v=8fd7760" defer></script>
+  <script src="script.js?v=formspree-20261231" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -133,14 +133,13 @@
     <section id="contact" class="section contact">
       <div class="container contact-grid">
         <div><p class="section-number">05 / Contact</p><h2>Let's talk.</h2><p class="contact-intro">Interested in working together, discussing a project, or sharing an opportunity? Send me a note.</p><a class="email-link" href="mailto:1426aman@gmail.com">1426aman@gmail.com</a><button class="copy-button" type="button" id="copyEmail">Copy email</button><span class="copy-status" id="copyStatus" role="status"></span><div class="contact-links"><a href="https://github.com/1426aman" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/aman-bhardwaj-08a6172a4/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
-        <form id="contactForm" class="contact-form" action="https://formsubmit.co/1426aman@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New portfolio inquiry | aman.dev">
-          <input type="hidden" name="_template" value="table">
-          <div class="honeypot" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <form id="contactForm" class="contact-form" action="https://formspree.io/f/xzegwkrw" method="POST">
+          <input type="hidden" name="subject" value="New portfolio inquiry | aman.dev">
+          <div class="honeypot" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
           <div class="form-row"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Name"></div>
           <div class="form-row"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></div>
           <div class="form-row"><label for="message">Your message</label><textarea id="message" name="message" rows="5" required minlength="5" maxlength="3000" placeholder="Tell me about your project or opportunity."></textarea></div>
-          <p class="form-note">Your message is sent via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a>. Please don't include passwords or sensitive information. If delivery is unavailable, email me directly.</p>
+          <p class="form-note">Your message is sent via <a href="https://formspree.io/" target="_blank" rel="noopener noreferrer">Formspree</a>. Please don't include passwords or sensitive information. If delivery is unavailable, email me directly.</p>
           <button type="submit" class="button primary send-button" id="sendButton">Send message <span aria-hidden="true">↗</span></button>
           <p id="formStatus" class="form-status" role="status"></p>
         </form>

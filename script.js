@@ -76,8 +76,8 @@
     if (!message.value.trim()) message.value = "Hi Aman, I'd like to learn more about " + link.dataset.project + ".";
   }));
 
-  // Use the native HTTPS POST to FormSubmit. It handles delivery and spam verification.
-  // The service requires recipient activation before it can forward messages.
+  // Use the native HTTPS POST to Formspree for delivery and spam verification.
+  // The form endpoint is linked to the verified portfolio inbox.
   // Unlike the old mailto handler, we do not prevent a genuine form submission.
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
